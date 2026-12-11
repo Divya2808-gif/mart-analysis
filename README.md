@@ -1,60 +1,139 @@
 # ABC Mart – Business & Supply Chain Analysis
 
-A portfolio project using PostgreSQL and Microsoft Power BI to explore order trends, product demand, customer-level quantities and delivery performance.
+**Turning Business Data into Actionable Insights | PostgreSQL | Microsoft Power BI**
 
-## Project overview
-The analysis covers ABC Mart order data from **March to August 2022**. SQL was used to query and investigate the data, and Power BI was used to model the data and present business performance in a dashboard.
+[![Live Demo](https://img.shields.io/badge/Live-Demo-1765A5?style=for-the-badge)](https://divya2808-gif.github.io/mart-analysis/)
 
-## Business questions explored
+
+## 🌐 Live Project
+
+**Explore the project website:**  
+https://divya2808-gif.github.io/mart-analysis/
+
+## 📌 Project Overview
+
+ABC Mart is a business and supply chain analytics project developed using PostgreSQL and Microsoft Power BI.
+
+The project analyzes order data from **March to August 2022**, focusing on order trends, product demand, customer performance and delivery efficiency.
+
+SQL was used to extract, transform and analyze business data, while Power BI was used to build an interactive dashboard to communicate key business insights.
+
+## 📊 Dashboard Preview
+
+![ABC Mart Power BI Dashboard](https://github.com/user-attachments/assets/8f2d886f-0835-4614-8015-91fdd205a883)
+
+
+
+## SQL Query
+
+### SQL Query 1
+
+![SQL Query 1](https://github.com/user-attachments/assets/be7d29ed-f0a3-4760-8e63-7ffc358dd65c)
+
+### SQL Query 2
+
+![SQL Query 1](https://github.com/user-attachments/assets/368e0369-b9fb-4317-a41d-644665584358)
+
+### SQL Query 3
+
+![SQL Query 1](https://github.com/user-attachments/assets/ef0a49ac-ee91-4004-b3bd-e4e601ca30cc)
+
+### SQL Query 4
+
+![SQL Query 1](https://github.com/user-attachments/assets/e1afbafd-d61a-45c1-8814-0dbcb3cb3e22)
+
+## 🎯 Business Questions Explored
+
 - How does order volume change month to month?
 - Which customers have the highest order and delivery quantities?
 - Which products have the highest demand?
 - How do delivery quantities and fulfilment gaps vary?
-- How consistently are order lines delivered on time, in full and OTIF?
+- How consistently are orders delivered On Time, In Full and OTIF?
+- Which customers require attention to improve delivery performance?
 
-## Tools
+## 🛠️ Tools & Technologies
+
 - PostgreSQL
 - pgAdmin 4
 - Microsoft Power BI
+- SQL
 
-## Repository structure
+## 📈 Key Business Findings
+
+- **5,417 orders:** Highest monthly order count, recorded in May 2022.
+- **5,100 orders:** Lowest monthly order count, recorded in August 2022.
+- **31,729 orders:** Total order aggregates analyzed.
+- **AM Milk 250:** Highest-demand product, with 1,279,132 units ordered.
+- **96.59%:** Reported average monthly delivery fulfilment.
+- **~48%:** Reported monthly OTIF performance, highlighting opportunities to improve delivery reliability.
+
+## 💻 SQL Skills Demonstrated
+
+- Data extraction and filtering
+- Aggregate functions
+- Joins and grouping
+- Date-based analysis
+- Common Table Expressions (CTEs)
+- CASE statements
+- Window functions
+- LAG() for month-over-month comparisons
+
+SQL concepts used: `SELECT`, `JOIN`, `SUM`, `COUNT(DISTINCT)`, `GROUP BY`, `ORDER BY`, `DATE_TRUNC`, `CASE`, `CTE`, `LAG()`.
+
+## 📂 Repository Structure
+
 ```text
-ABC-Mart-Business-and-Supply-Chain-Analysis/
+mart-analysis/
+│
 ├── 01_SQL-Analysis/
 │   └── ABC_Mart_Analysis.sql
+│
 ├── 02_PowerBI-Dashboard/
 │   └── ABC_Mart_Dashboard.pbix
+│
 ├── 03_Dashboard-Screenshots/
-│   └── (SQL query screenshots supplied with the project)
+│   ├── ABC_Mart_Dashboard.png
+│   └── SQL_Query_Screenshots/
+│
 ├── 04_Certificates/
-│   └── (Add SQL course certificate here)
+│   └── SQL_Certificate.png
+│
 ├── 05_Documentation/
 │   └── Project_Analysis_Notes.md
+│
+├── index.html
 └── README.md
 ```
 
-## Key findings from the supplied analysis
-- May 2022 recorded the highest monthly order count: **5,417**.
-- August 2022 recorded the lowest monthly order count: **5,100**.
-- The project analysis reports **31,729 total orders** across the six-month period.
-- AM Milk 250 was reported as the highest-demand product, with **1,279,132 units** ordered.
-- Monthly delivery fulfilment was reported as approximately **96.59% on average**.
-- Monthly OTIF performance was reported at around **48%**, indicating an opportunity to improve on-time and in-full fulfilment.
 
-## SQL topics demonstrated
-`SELECT`, `JOIN`, `SUM`, `COUNT(DISTINCT)`, `GROUP BY`, `ORDER BY`, `DATE_TRUNC`, `CASE`, `CTE`, `LAG()` and window functions.
+## 📋 Project Files
 
-## Dashboard
-The Power BI project file is available in `02_PowerBI-Dashboard/`. Add a clear exported dashboard image to `03_Dashboard-Screenshots/` when ready, then embed it here, for example:
+| Resource | Link |
+|---|---|
+| Live Project Website | [View Live Demo](https://divya2808-gif.github.io/mart-analysis/) |
+| SQL Analysis | [View SQL Files](01_SQL-Analysis/) |
+| Power BI Dashboard | [View PBIX File](02_PowerBI-Dashboard/) |
+| Dashboard Screenshots | [View Screenshots](03_Dashboard-Screenshots/) |
+| Documentation | [View Documentation](05_Documentation/) |
 
-`![ABC Mart Power BI Dashboard](03_Dashboard-Screenshots/ABC_Mart_Dashboard.png)`
+## 🎓 Learning Outcomes
 
-## Notes and limitations
-- The repository currently includes the PBIX file and the SQL screenshots supplied for this project. A final exported Power BI dashboard image and course certificate were not included in the uploaded materials; add them when available.
-- Analysis 02's supplied SQL query returns the previous month's order count using `LAG()`; the percentage growth figures in the notes are not calculated by that query as currently written.
-- Analysis 04 repeats the monthly order trend query from Analysis 01.
-- Review the SQL and findings against the source database before presenting the project as independently validated.
-- Do not commit credentials, passwords, private connection strings or confidential/raw data.
+Through this project, I developed practical experience in:
 
-## Learning outcome
-This project helped develop practical experience in querying business data, comparing operational metrics, identifying patterns and communicating findings relevant to business and supply-chain analysis.
+- Writing SQL queries to analyze business data.
+- Working with relational datasets and table relationships.
+- Building a Power BI dashboard.
+- Analyzing customer and product performance.
+- Understanding supply chain delivery KPIs.
+- Translating data findings into actionable business insights.
+
+## 👩‍💻 About Me
+
+**Divya Konkati**  
+Aspiring Data Analyst | SQL | Power BI | Supply Chain Analytics
+
+[GitHub Profile](https://github.com/Divya2808-gif)
+
+---
+
+*Thank you for exploring my ABC Mart Business & Supply Chain Analysis project!*
