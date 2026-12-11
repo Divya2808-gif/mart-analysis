@@ -1,216 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ABC Mart | Data Analytics Project</title>
-
+<title>ABC Mart | Supply Chain Performance Dashboard</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --navy:#092f59;--deep:#004d68;--teal:#08aeb7;--cyan:#28b8c0;
+  --blue:#1684d7;--green:#54a53e;--purple:#7837ad;--orange:#ff850d;
+  --red:#e52d32;--ink:#102d50;--muted:#52647a;--line:#d9e3ec;
+  --shadow:0 3px 9px rgba(16,55,86,.16);
 }
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6fa;
-    color: #263445;
-    line-height: 1.7;
+*{box-sizing:border-box}
+body{margin:0;background:#e8f0f3;font-family:Arial,Helvetica,sans-serif;color:var(--ink);padding:6px}
+.dashboard{max-width:1600px;min-height:calc(100vh - 12px);margin:auto;background:#f9fcfd;border:1px solid #b8d0d9;border-radius:13px;overflow:hidden;box-shadow:0 0 0 2px rgba(1,83,105,.12);display:flex;flex-direction:column}
+.hero{height:148px;min-height:148px;position:relative;overflow:hidden;background:linear-gradient(110deg,#fff 0%,#f5f9fc 68%,#e7f5f6 100%);border-bottom:1px solid #cbdde4}
+.hero:before{content:"";position:absolute;right:-2%;top:-105px;width:55%;height:260px;background:linear-gradient(155deg,#0baeb6 0 33%,#007c92 33% 60%,#064363 60%);transform:skewY(-13deg);border-radius:0 0 0 60%}
+.hero:after{content:"";position:absolute;right:0;bottom:-22px;width:46%;height:75px;background:linear-gradient(160deg,transparent 0 28%,#8cdee0 29% 100%);clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
+.hero-inner{position:relative;z-index:1;height:100%;display:flex;align-items:center;padding:16px 26px;gap:24px}
+.brand-icon{width:144px;height:112px;border-right:4px solid #07526b;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.brand-icon:before{content:"";position:absolute;left:-25px;top:8px;width:18px;height:114px;background:#2eb7bf}
+.brand-icon svg{width:86px;height:86px;stroke:#00536c;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.brand h1{font-size:55px;line-height:.98;letter-spacing:1px;margin:0 0 5px;font-weight:800;color:#092e55}
+.brand h2{font-size:30px;line-height:1.1;margin:0 0 6px;font-weight:700;color:#092e55}
+.brand p{font-size:20px;margin:0;color:#122f52}
+.content{display:flex;flex:1;min-height:0}
+.sidebar{width:88px;flex:0 0 88px;background:linear-gradient(180deg,#00627a,#004f69);color:#eafaff;display:flex;flex-direction:column}
+.nav-item{height:105px;border-bottom:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;text-align:center}
+.nav-item.active{background:rgba(0,30,56,.25);border-left:4px solid #25c2c7}
+.nav-item svg{width:35px;height:35px;fill:#d8f4f6;stroke:#d8f4f6;stroke-width:1.5}
+.main{flex:1;min-width:0;padding:20px 17px 17px;display:flex;flex-direction:column;gap:22px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.kpi-row.secondary{grid-template-columns:repeat(3,minmax(0,1fr));}
+.kpi{height:135px;border:1px solid #d5e2eb;border-radius:20px;background:linear-gradient(145deg,#fff,#fbfdff);box-shadow:var(--shadow);display:flex;align-items:center;padding:17px 22px;gap:25px;min-width:0}
+.kpi-icon{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 80px;color:white}
+.kpi-icon svg{width:49px;height:49px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.kpi-label{font-size:22px;font-weight:700;white-space:nowrap;margin-bottom:4px}
+.kpi-value{font-size:58px;font-weight:800;line-height:1;letter-spacing:-1px;color:#092e59;white-space:nowrap}
+.kpi.orange .kpi-value{color:var(--orange)}.kpi.blue .kpi-value{color:var(--blue)}.kpi.red .kpi-value{color:var(--red)}
+.kpi.orange .kpi-label,.kpi.blue .kpi-label,.kpi.red .kpi-label{font-size:23px}
+.lower{display:grid;grid-template-columns:1.12fr 1fr .82fr;gap:14px;flex:1;min-height:300px}
+.panel{border:1px solid #d5e1e9;border-radius:15px;background:#fff;box-shadow:0 2px 5px rgba(13,56,85,.12);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.panel-head{height:44px;min-height:44px;background:linear-gradient(90deg,#07506a,#003c5a);color:white;display:flex;align-items:center;padding:0 16px;gap:12px;font-size:19px;font-weight:700}
+.panel-head svg{width:27px;height:27px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chart-wrap{padding:8px 10px 6px;flex:1;min-height:0}
+.chart-legend{display:flex;justify-content:center;gap:20px;font-size:14px;margin:2px 0 4px;white-space:nowrap}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.chart{width:100%;height:calc(100% - 23px);min-height:215px;display:block}
+.gridline{stroke:#e2e8ee;stroke-width:1}.axis{stroke:#9aa9b8;stroke-width:1.3}
+.chart text{font-family:Arial,sans-serif;fill:#172b46;font-size:13px}
+.line-blue{fill:none;stroke:#328fd0;stroke-width:3}.line-green{fill:none;stroke:#4e8345;stroke-width:3}.line-orange{fill:none;stroke:#ff850d;stroke-width:3}
+.point-blue{fill:#328fd0}.point-green{fill:#4e8345}.point-orange{fill:#ff850d}
+.end-label{font-size:17px!important;font-weight:bold;fill:#1269b7!important}
+.table-wrap{padding:0 8px 8px;flex:1}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{height:42px;background:#edf3f8;text-align:left;font-weight:700;color:#122e53;border:1px solid #dce5ec;padding:8px}
+td{height:43px;border:1px solid #dce5ec;padding:8px;color:#172d4c;white-space:nowrap}
+.insights{padding:10px 13px 4px;display:flex;flex-direction:column}
+.insight{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #d7e0e7;min-height:83px}
+.insight:last-child{border-bottom:0}
+.insight-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white}
+.insight-icon svg{width:29px;height:29px;fill:none;stroke:white;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.insight p{font-size:15px;line-height:1.35;margin:0;color:#172d4c}
+@media(max-width:1100px){
+ .hero{height:125px;min-height:125px}.brand-icon{width:110px}.brand h1{font-size:43px}.brand h2{font-size:24px}.brand p{font-size:17px}
+ .kpi{height:118px;padding:13px;gap:13px}.kpi-icon{width:62px;height:62px;flex-basis:62px}.kpi-icon svg{width:39px;height:39px}.kpi-label{font-size:18px}.kpi-value{font-size:45px}
+ .lower{grid-template-columns:1fr 1fr}.insight-panel{grid-column:1/-1}.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.insight{border-bottom:0;border-right:1px solid #d7e0e7;padding:8px}.insight:last-child{border:0}
 }
-
-header {
-    background: #142d4e;
-    color: white;
-    text-align: center;
-    padding: 65px 20px;
-}
-
-header h1 {
-    font-size: 42px;
-    margin-bottom: 10px;
-}
-
-header h2 {
-    font-size: 22px;
-    font-weight: normal;
-    margin-bottom: 12px;
-}
-
-header p {
-    color: #d5e3f5;
-}
-
-.container {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-section {
-    background: white;
-    padding: 28px;
-    margin-bottom: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-h3 {
-    color: #1765a5;
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-ul {
-    padding-left: 22px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.tag {
-    background: #e8f1fb;
-    color: #1765a5;
-    padding: 8px 15px;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-.links a {
-    display: inline-block;
-    background: #1765a5;
-    color: white;
-    padding: 11px 18px;
-    margin: 7px 5px 7px 0;
-    border-radius: 5px;
-    text-decoration: none;
-}
-
-.links a:hover {
-    background: #104675;
-}
-
-footer {
-    background: #142d4e;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 40px;
-}
-
-footer a {
-    color: #9dc9ff;
-    text-decoration: none;
+@media(max-width:700px){
+ body{padding:0}.dashboard{border-radius:0;min-height:100vh}.hero{height:auto;min-height:115px}.hero-inner{padding:13px 15px;gap:13px}.brand-icon{width:65px;height:82px;border-right-width:2px}.brand-icon:before{left:-15px;width:10px;height:80px}.brand-icon svg{width:54px;height:54px}.brand h1{font-size:29px}.brand h2{font-size:16px}.brand p{font-size:12px}
+ .content{display:block}.sidebar{width:100%;height:62px;flex-direction:row}.nav-item{height:62px;flex:1;font-size:11px;gap:2px;border:0}.nav-item svg{width:23px;height:23px}.nav-item.active{border-left:0;border-bottom:3px solid #25c2c7}
+ .main{padding:12px;gap:12px}.kpi-row,.kpi-row.secondary{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{height:94px;border-radius:13px;padding:9px;gap:9px}.kpi-icon{width:46px;height:46px;flex-basis:46px}.kpi-icon svg{width:29px;height:29px}.kpi-label,.kpi.orange .kpi-label,.kpi.blue .kpi-label,.kpi.red .kpi-label{font-size:13px}.kpi-value{font-size:34px}
+ .lower{grid-template-columns:1fr;gap:12px}.panel{min-height:290px}.insight-panel{grid-column:auto}.insights{display:flex}.insight{border-bottom:1px solid #d7e0e7;border-right:0;min-height:70px}.insight:last-child{border:0}
+ .chart-wrap{min-height:270px}.chart{min-height:220px}.panel-head{font-size:16px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-    <h1>ABC Mart</h1>
-    <h2>Business & Supply Chain Analysis</h2>
-    <p>Turning Business Data into Actionable Insights</p>
-    <p>SQL | PostgreSQL | Microsoft Power BI</p>
-</header>
-
-<div class="container">
-
-<section>
-    <h3>Project Overview</h3>
-    <p>
-        ABC Mart is a business data analytics project focused
-        on analyzing order trends, product demand, customer
-        performance and delivery efficiency.
-    </p>
-    <p>
-        PostgreSQL was used for data extraction and analysis,
-        while Microsoft Power BI was used to build an
-        interactive business dashboard.
-    </p>
-</section>
-
-<section>
-    <h3>Project Objectives</h3>
-    <ul>
-        <li>Analyze monthly order trends.</li>
-        <li>Identify high-demand products.</li>
-        <li>Evaluate customer-level performance.</li>
-        <li>Measure delivery efficiency.</li>
-        <li>Analyze On Time, In Full and OTIF performance.</li>
-        <li>Identify opportunities to improve supply chain operations.</li>
-    </ul>
-</section>
-
-<section>
-    <h3>Tools & Technologies</h3>
-    <div class="tags">
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">pgAdmin 4</span>
-        <span class="tag">SQL</span>
-        <span class="tag">Power BI</span>
-        <span class="tag">Data Analytics</span>
+<div class="dashboard">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M10 17h12l10 48h47l13-35H27"/><path d="M35 42h49M39 53h40M48 31v32M65 31v32"/><circle cx="39" cy="78" r="6"/><circle cx="76" cy="78" r="6"/></svg>
+      </div>
+      <div class="brand">
+        <h1>ABC MART</h1>
+        <h2>Supply Chain Performance Dashboard</h2>
+        <p>March – August 2022&nbsp; | &nbsp;Executive Overview</p>
+      </div>
     </div>
-</section>
-
-<section>
-    <h3>Dataset Overview</h3>
-    <ul>
-        <li>35 Customers</li>
-        <li>18 Products</li>
-        <li>183 Dates</li>
-        <li>31,729 Order Aggregates</li>
-        <li>57,096 Order Lines</li>
-    </ul>
-</section>
-
-<section>
-    <h3>Key Business Insights</h3>
-    <ul>
-        <li>May 2022 recorded the highest monthly order count with 5,417 orders.</li>
-        <li>August 2022 recorded the lowest monthly order count with 5,100 orders.</li>
-        <li>AM Milk 250 was the highest-demand product.</li>
-        <li>Customer-level OTIF analysis helps identify delivery performance gaps.</li>
-    </ul>
-</section>
-
-<section>
-    <h3>Project Files</h3>
-    <div class="links">
-        <a href="01_SQL-Analysis/">SQL Analysis</a>
-        <a href="02_PowerBI-Dashboard/">Power BI Dashboard</a>
-        <a href="03_Dashboard-Screenshots/">Dashboard Screenshots</a>
-        <a href="05_Documentation/">Documentation</a>
-        <a href="README.md">Project README</a>
-    </div>
-</section>
-
-<section>
-    <h3>About the Project</h3>
-    <p>
-        This project demonstrates practical application of SQL
-        and Power BI to transform raw business data into
-        meaningful insights and support data-driven
-        decision-making.
-    </p>
-</section>
-
+  </header>
+  <div class="content">
+    <nav class="sidebar" aria-label="Dashboard navigation">
+      <div class="nav-item active"><svg viewBox="0 0 32 32"><path d="M3 14 16 3l13 11v15H19v-9h-6v9H3z"/></svg><span>Overview</span></div>
+      <div class="nav-item"><svg viewBox="0 0 32 32"><path d="M4 18h6v11H4zM13 10h6v19h-6zM22 3h6v26h-6z"/></svg><span>Trends</span></div>
+      <div class="nav-item"><svg viewBox="0 0 32 32"><circle cx="12" cy="10" r="6"/><circle cx="24" cy="12" r="4"/><path d="M1 29c0-7 4-11 11-11s11 4 11 11M21 20c6-1 10 3 10 9"/></svg><span>Customers</span></div>
+      <div class="nav-item"><svg viewBox="0 0 32 32"><path d="M16 29v-8M11 29h10M8 14a8 8 0 1 1 16 0c0 4-3 6-5 9h-6c-2-3-5-5-5-9z"/><path d="M16 1v3M2 14h3M27 14h3"/></svg><span>Insights</span></div>
+    </nav>
+    <main class="main">
+      <section class="kpi-row" aria-label="Order metrics">
+        <article class="kpi">
+          <div class="kpi-icon" style="background:#087087"><svg viewBox="0 0 50 50"><path d="M4 9h7l5 25h25l7-19H13"/><path d="M18 21h26M22 15v18M33 15v18"/><circle cx="20" cy="41" r="3"/><circle cx="39" cy="41" r="3"/></svg></div>
+          <div><div class="kpi-label">Total Orders</div><div class="kpi-value">32K</div></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-icon" style="background:#54a442"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20"/><path d="M25 12v14l10 6"/></svg></div>
+          <div><div class="kpi-label">On-Time Orders</div><div class="kpi-value">19K</div></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-icon" style="background:#793bb1"><svg viewBox="0 0 50 50"><path d="m25 5 19 10-19 11L6 15zM6 15v21l19 10 19-10V15M25 26v20M15 20l19-11"/></svg></div>
+          <div><div class="kpi-label">In-Full Orders</div><div class="kpi-value">17K</div></div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-icon" style="background:#0db4b9"><svg viewBox="0 0 50 50"><path d="m8 26 11 11L42 13"/></svg></div>
+          <div><div class="kpi-label">OTIF Orders</div><div class="kpi-value">9K</div></div>
+        </article>
+      </section>
+      <section class="kpi-row secondary" aria-label="Performance percentages">
+        <article class="kpi orange">
+          <div class="kpi-icon" style="background:#ff870d"><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20"/><path d="M25 11v15l10 6"/></svg></div>
+          <div><div class="kpi-label">On-Time %</div><div class="kpi-value">59.03%</div></div>
+        </article>
+        <article class="kpi blue">
+          <div class="kpi-icon" style="background:#147fd0"><svg viewBox="0 0 50 50"><path d="m25 5 19 10-19 11L6 15zM6 15v21l19 10 19-10V15M25 26v20"/></svg></div>
+          <div><div class="kpi-label">In-Full %</div><div class="kpi-value">52.78%</div></div>
+        </article>
+        <article class="kpi red">
+          <div class="kpi-icon" style="background:#e52e32"><svg viewBox="0 0 50 50"><circle cx="24" cy="26" r="18"/><circle cx="24" cy="26" r="10"/><circle cx="24" cy="26" r="3"/><path d="m26 24 17-17M34 7h9v9"/></svg></div>
+          <div><div class="kpi-label">OTIF %</div><div class="kpi-value">29.02%</div></div>
+        </article>
+      </section>
+      <section class="lower">
+        <article class="panel">
+          <div class="panel-head"><svg viewBox="0 0 32 32"><path d="M3 27h27M5 24V15h6v9M14 24V9h6v15M23 24V3h6v21M5 12l9-6 7 1 7-5"/></svg>Monthly Delivery Trends</div>
+          <div class="chart-wrap">
+            <div class="chart-legend">
+              <span><i class="dot" style="background:#328fd0"></i>On-Time %</span>
+              <span><i class="dot" style="background:#849b22"></i>In-Full %</span>
+              <span><i class="dot" style="background:#ff850d"></i>OTIF %</span>
+            </div>
+            <svg class="chart" viewBox="0 0 500 245" preserveAspectRatio="none" role="img" aria-label="Monthly on-time, in-full and OTIF percentages from March to August 2022">
+              <g>
+                <line class="gridline" x1="48" y1="18" x2="485" y2="18"/><line class="gridline" x1="48" y1="58" x2="485" y2="58"/><line class="gridline" x1="48" y1="98" x2="485" y2="98"/><line class="gridline" x1="48" y1="138" x2="485" y2="138"/><line class="gridline" x1="48" y1="178" x2="485" y2="178"/><line class="gridline" x1="48" y1="218" x2="485" y2="218"/>
+                <line class="gridline" x1="48" y1="18" x2="48" y2="218"/><line class="gridline" x1="135" y1="18" x2="135" y2="218"/><line class="gridline" x1="222" y1="18" x2="222" y2="218"/><line class="gridline" x1="309" y1="18" x2="309" y2="218"/><line class="gridline" x1="396" y1="18" x2="396" y2="218"/><line class="gridline" x1="483" y1="18" x2="483" y2="218"/>
+                <line class="axis" x1="48" y1="18" x2="48" y2="218"/><line class="axis" x1="48" y1="218" x2="485" y2="218"/>
+              </g>
+              <g text-anchor="end"><text x="40" y="222">0%</text><text x="40" y="182">20%</text><text x="40" y="142">40%</text><text x="40" y="102">60%</text><text x="40" y="62">80%</text></g>
+              <g text-anchor="middle"><text x="48" y="239">Mar-22</text><text x="135" y="239">Apr-22</text><text x="222" y="239">May-22</text><text x="309" y="239">Jun-22</text><text x="396" y="239">Jul-22</text><text x="483" y="239">Aug-22</text></g>
+              <polyline class="line-blue" points="48,105 135,82 222,107 309,114 396,102 483,91"/>
+              <polyline class="line-green" points="48,128 135,105 222,132 309,139 396,126 483,116"/>
+              <polyline class="line-orange" points="48,191 135,174 222,189 309,191 396,179 483,171"/>
+              <g><circle class="point-blue" cx="48" cy="105" r="5"/><circle class="point-blue" cx="135" cy="82" r="5"/><circle class="point-blue" cx="222" cy="107" r="5"/><circle class="point-blue" cx="309" cy="114" r="5"/><circle class="point-blue" cx="396" cy="102" r="5"/><circle class="point-blue" cx="483" cy="91" r="5"/>
+              <circle class="point-green" cx="48" cy="128" r="5"/><circle class="point-green" cx="135" cy="105" r="5"/><circle class="point-green" cx="222" cy="132" r="5"/><circle class="point-green" cx="309" cy="139" r="5"/><circle class="point-green" cx="396" cy="126" r="5"/><circle class="point-green" cx="483" cy="116" r="5"/>
+              <circle class="point-orange" cx="48" cy="191" r="5"/><circle class="point-orange" cx="135" cy="174" r="5"/><circle class="point-orange" cx="222" cy="189" r="5"/><circle class="point-orange" cx="309" cy="191" r="5"/><circle class="point-orange" cx="396" cy="179" r="5"/><circle class="point-orange" cx="483" cy="171" r="5"/></g>
+              <text class="end-label" x="493" y="96">59.03%</text>
+              <text class="end-label" x="493" y="121" style="fill:#4e8345!important">52.78%</text>
+              <text class="end-label" x="493" y="176" style="fill:#ff850d!important">29.02%</text>
+            </svg>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="6"/><circle cx="24" cy="12" r="4"/><path d="M1 29c0-7 4-11 11-11s11 4 11 11M21 20c6-1 10 3 10 9"/></svg>Customer Performance</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Customer</th><th>OTIF %</th><th>On-Time %</th><th>In-Full %</th></tr></thead>
+              <tbody>
+                <tr><td>Rel Fresh</td><td>34.21%</td><td>61.40%</td><td>55.26%</td></tr>
+                <tr><td>Expression Stores</td><td>28.73%</td><td>56.87%</td><td>51.02%</td></tr>
+                <tr><td>Vijay Stores</td><td>32.45%</td><td>60.11%</td><td>54.72%</td></tr>
+                <tr><td>Coolblue</td><td>31.12%</td><td>58.76%</td><td>52.31%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="panel insight-panel">
+          <div class="panel-head"><svg viewBox="0 0 32 32"><path d="M16 3v3M5 8l3 3M27 8l-3 3M16 11a7 7 0 0 0-4 13v3h8v-3a7 7 0 0 0-4-13zM13 31h6"/></svg>Key Insights</div>
+          <div class="insights">
+            <div class="insight">
+              <div class="insight-icon" style="background:#ff850d;border-radius:12px"><svg viewBox="0 0 32 32"><path d="M16 3 30 28H2zM16 11v8M16 23v1"/></svg></div>
+              <p>OTIF is at 29.02%, significantly below On-Time (59.03%) and In-Full (52.78%) performance.</p>
+            </div>
+            <div class="insight">
+              <div class="insight-icon" style="background:#0ca6a9"><svg viewBox="0 0 32 32"><path d="m3 24 9-9 6 5L29 7M21 7h8v8"/></svg></div>
+              <p>On-Time performance is the strongest indicator, suggesting delays in full delivery are the main issue.</p>
+            </div>
+            <div class="insight">
+              <div class="insight-icon" style="background:#783bb0"><svg viewBox="0 0 32 32"><circle cx="14" cy="18" r="12"/><circle cx="14" cy="18" r="6"/><circle cx="14" cy="18" r="2"/><path d="m16 16 13-13M23 3h6v6"/></svg></div>
+              <p>Focus on improving OTIF by reducing incomplete deliveries and late orders.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
 </div>
-
-<footer>
-    <p>Created by Divya Konkati</p>
-    <p>Data Analytics Portfolio | 2026</p>
-    <p>
-        <a href="https://github.com/Divya2808-gif">
-            GitHub Profile
-        </a>
-    </p>
-</footer>
-
 </body>
 </html>
